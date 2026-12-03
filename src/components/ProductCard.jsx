@@ -12,8 +12,6 @@ export const ProductCard = ({ product }) => {
   // Get lowest price variant
   const sortedVariants = [...(product.variants || [])].sort((a, b) => Number(a.price) - Number(b.price));
   const lowestPrice = sortedVariants.length > 0 ? sortedVariants[0].price : null;
-  const primarySize = sortedVariants[0]?.size;
-  const primaryWeight = sortedVariants[0]?.weight;
 
   return (
     <div className="group bg-white rounded-2xl overflow-hidden chocolate-card-shadow chocolate-card-hover border border-wedora-caramel/10 transition-all duration-300 flex flex-col justify-between">
@@ -51,29 +49,6 @@ export const ProductCard = ({ product }) => {
           </div>
         </div>
 
-        {/* Content Section */}
-        <div className="p-4">
-          {/* Variant Specifications Tag Pills */}
-          <div className="bg-wedora-cream rounded-xl p-3 border border-wedora-caramel/10 space-y-1.5 text-xs">
-            {primarySize && (
-              <div className="flex justify-between items-center text-wedora-dark/80">
-                <span className="text-wedora-dark/50">Size:</span>
-                <span className="font-medium font-mono">{primarySize}</span>
-              </div>
-            )}
-            {primaryWeight && (
-              <div className="flex justify-between items-center text-wedora-dark/80">
-                <span className="text-wedora-dark/50">Weight:</span>
-                <span className="font-medium text-wedora-caramel font-semibold">{primaryWeight}</span>
-              </div>
-            )}
-            {product.variants?.length > 1 && (
-              <div className="text-[11px] text-wedora-gold font-semibold pt-1 text-right">
-                +{product.variants.length - 1} more size options
-              </div>
-            )}
-          </div>
-        </div>
       </div>
 
       {/* Footer / Pricing & Inquire */}

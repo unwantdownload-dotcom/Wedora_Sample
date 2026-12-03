@@ -9,6 +9,7 @@ import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminLoginPage } from './pages/AdminLoginPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { Snowfall } from './components/Snowfall';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -31,6 +32,7 @@ function App() {
     <DataProvider>
       <BrowserRouter>
         <ScrollToTop />
+        <Snowfall />
         <div className="wedding-site-background min-h-screen flex flex-col bg-wedora-cream text-wedora-dark selection:bg-wedora-gold/30">
           <Navbar />
           <main className="flex-grow">
